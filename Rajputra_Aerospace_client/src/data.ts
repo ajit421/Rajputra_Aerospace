@@ -2,7 +2,7 @@
 // Aerospace company spec sheet (Sept 2026). They are design targets, not
 // certified data.
 
-export const CONTACT_EMAIL = 'hello@rajputra.in'
+export const CONTACT_EMAIL = 'anushka@rajputra.co'
 export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/anushka-singh-rajput-a32104439'
 
 export const NAV = [

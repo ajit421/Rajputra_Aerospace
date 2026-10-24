@@ -3,7 +3,7 @@
 // They are design targets, not certified data.
 
 // Change this to the address that should receive reservation requests.
-export const CONTACT_EMAIL = 'hello@airone.in'
+export const CONTACT_EMAIL = 'anushka@rajputra.co'
 
 // Order follows the page: each link is one chapter.
 export const NAV = [

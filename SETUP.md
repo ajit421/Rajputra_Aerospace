@@ -233,12 +233,12 @@ Har line ke aage `200` aana chahiye. Fir browser me koi bhi 2–3 domain khol ke
 
 Ye kaam GoDaddy ke "Turn on DNSSEC" button se **nahi** karna. DNSSEC Cloudflare wala hi chahiye.
 
-### Email (`info@rajputra.co`)
+### Email (`anushka@rajputra.co`)
 
 - [ ] Cloudflare me `rajputra.co` kholo, fir **Email → Email Routing → Get started** pe jao.
 - [ ] Custom address `info` banao aur destination me apna Gmail daalo. Fir Gmail me verify link pe click karo.
 - [ ] Cloudflare jo MX aur TXT records banana chahe, unhe add karne do.
-- [ ] Website ka contact email `Rajputra_Aerospace_client/src/data.ts` me `CONTACT_EMAIL` hai. Abhi wahan `hello@rajputra.in` likha hai, par `rajputra.in` hamara domain nahi hai, isliye enquiry form ki mail kahin nahi pahunchti. Email Routing set hone ke baad ise `hello@rajputra.co` (ya jo address banaya) karo aur `main` pe push karo.
+- [ ] Website ka contact email `Rajputra_Aerospace_client/src/data.ts` me `CONTACT_EMAIL` hai. Abhi wahan `anushka@rajputra.co` likha hai, par `rajputra.co` hamara domain nahi hai, isliye enquiry form ki mail kahin nahi pahunchti. Email Routing set hone ke baad ise `anushka@rajputra.co` (ya jo address banaya) karo aur `main` pe push karo.
 
 ### Security
 
