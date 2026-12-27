@@ -197,7 +197,6 @@ export const TEAM = [
   { initials: 'AR', name: 'Anushka Singh Rajput', role: 'Founder & CEO', link: { label: 'LinkedIn', href: FOUNDER_LINKEDIN } },
   { initials: 'KS', name: 'Khushboo Singh', role: 'Co-Founder & Director' },
   { initials: 'BP', name: 'BP Pattnaik', role: 'Operations, Mentor & Advisor to CEO', link: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bppattnaik/' } },
-  { initials: 'IC', name: 'IC IIT Patna', role: 'Incubator · Incubation Centre, IIT Patna' },
 ]
 
 export const CONTACT = {
