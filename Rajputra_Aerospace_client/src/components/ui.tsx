@@ -72,7 +72,7 @@ export function Zoomable({ picture, className = '', imgClassName = '', children 
       type="button"
       onClick={() => open(picture.src)}
       aria-label={`View full size: ${picture.caption}`}
-      className={`group relative block cursor-zoom-in overflow-hidden rounded-2xl ${className}`}
+      className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl ${className}`}
     >
       <img
         src={picture.src}

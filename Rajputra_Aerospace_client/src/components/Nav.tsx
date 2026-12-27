@@ -56,6 +56,7 @@ export function Nav() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href="#contact"
+            onClick={() => setOpen(false)}
             className="hidden rounded-full border min-[400px]:inline-block border-copper px-4 py-2.5 font-mono text-[0.78rem] font-semibold uppercase tracking-widest transition-colors hover:bg-copper hover:text-[#140b03] sm:px-5"
           >
             Enquire
@@ -77,14 +78,16 @@ export function Nav() {
 
       <AnimatePresence>
         {open && (
+          // Don't animate height here: Motion restores the scroll position after measuring,
+          // which cancels the scroll to the tapped section.
           <motion.nav
             id="mobile-nav"
             aria-label="Sections"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-line lg:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-y border-line bg-ground lg:hidden"
           >
             <Wrap className="grid gap-1 py-3">
               {NAV.map((n) => (
