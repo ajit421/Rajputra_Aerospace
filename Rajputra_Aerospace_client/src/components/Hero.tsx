@@ -1,26 +1,24 @@
+import type { CSSProperties } from 'react'
 import { COMPANY, HERO, STATS } from '../data'
 import { Button, Wrap } from './ui'
 
 export function Hero() {
   return (
     <section aria-label="Rajputra Aerospace" className="relative overflow-hidden border-b border-line">
-      <img
-        src={HERO.image}
-        alt={HERO.alt}
-        width={1376}
-        height={768}
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover object-[60%_40%]"
-      />
+      {/* Computers: the aircraft sits on the right, clear of the headline.
+          Phones: it sits above the headline. The photo's edges fade into the page. */}
       <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_16_24/0.94)_0%,rgb(10_16_24/0.72)_42%,rgb(10_16_24/0.1)_75%),linear-gradient(0deg,#0a1018_0%,transparent_35%)]"
-      />
+        className="absolute left-(--x-sm) top-0 w-[150%] md:left-(--x) md:w-[90%]"
+        style={{ '--x': `${75.5 - HERO.focus * 90}%`, '--x-sm': `${50 - HERO.focus * 150}%` } as CSSProperties}
+      >
+        <img src={HERO.image} alt={HERO.alt} width={1376} height={768} fetchPriority="high" className="w-full" />
+        <div
+          aria-hidden="true"
+          className="absolute -inset-px bg-[linear-gradient(0deg,#0a1018_0%,transparent_45%)] md:bg-[linear-gradient(90deg,#0a1018_0%,rgb(10_16_24/0.75)_18%,transparent_46%),linear-gradient(0deg,#0a1018_0%,transparent_42%)]"
+        />
+      </div>
 
-      {/* Phones: text spans the full photo, so dim all of it. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-ground/55 md:hidden" />
-
-      <Wrap className="relative grid gap-7 pb-10 pt-[clamp(80px,13vw,170px)] sm:pb-16">
+      <Wrap className="relative grid gap-7 pb-10 pt-[72vw] md:pt-[clamp(80px,11vw,150px)] sm:pb-16">
         <p className="rise font-mono text-xs font-medium uppercase tracking-[0.2em] text-stream">{COMPANY.tagline}</p>
         <h1
           className="rise font-display text-[clamp(3.6rem,11vw,8.6rem)] font-black uppercase leading-[0.86]"
@@ -33,7 +31,7 @@ export function Hero() {
         <p className="rise max-w-[24ch] text-[clamp(1.4rem,2.8vw,2rem)] font-medium leading-tight text-balance" style={{ animationDelay: '0.12s' }}>
           {COMPANY.mission}
         </p>
-        <p className="rise max-w-[60ch] text-[clamp(1.05rem,1.8vw,1.22rem)] leading-relaxed text-[#c9d2dd]" style={{ animationDelay: '0.16s' }}>
+        <p className="rise max-w-[60ch] md:max-w-[42ch] text-[clamp(1.05rem,1.8vw,1.22rem)] leading-relaxed text-[#c9d2dd]" style={{ animationDelay: '0.16s' }}>
           {HERO.lede}
         </p>
         <div className="rise flex flex-wrap gap-3" style={{ animationDelay: '0.24s' }}>

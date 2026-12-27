@@ -33,6 +33,8 @@ const img = (name: string) => `/images/${name}.webp`
 
 export const HERO = {
   image: img('alps'),
+  // Where the aircraft's centre sits across the photo (0 left, 1 right)
+  focus: 0.57,
   alt: 'The Rajputra Aerospace aircraft flying above clouds between snow-covered peaks at sunrise',
   lede: 'A two-seat plug-in hybrid-electric gyroplane. It lifts off vertically from an MPV-sized parking space, cruises at 300 km/h and covers 600 km on a single sortie.',
 }
