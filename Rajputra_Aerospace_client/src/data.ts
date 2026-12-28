@@ -3,6 +3,20 @@
 // certified data.
 
 export const CONTACT_EMAIL = 'anushka@rajputra.co'
+export const PHONE = { label: '+91 88731 52654', href: 'tel:+918873152654' }
+export const WEBSITE = { label: 'www.rajputra.co', href: 'https://www.rajputra.co' }
+export const ADDRESS = 'Shantinagar, Dumra, Sitamarhi, Bihar'
+
+// Company details from the office banner.
+export const COMPANY = {
+  name: 'Rajputra Aerospace Private Limited',
+  tagline: 'Beyond Barriers',
+  mission: 'NextGen Aerial Mobility',
+  cin: 'U30304BR2026PTC089131',
+  gstin: '10AAQCR4773G1Z8',
+  origin: 'Made in Bihar · India',
+}
+
 export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/anushka-singh-rajput-a32104439'
 
 export const NAV = [
@@ -10,7 +24,6 @@ export const NAV = [
   { href: '#vtol', label: 'Takeoff' },
   { href: '#specs', label: 'Specifications' },
   { href: '#drawings', label: 'Drawings' },
-  { href: '#economics', label: 'Economics' },
   { href: '#team', label: 'Team' },
 ]
 
@@ -20,6 +33,8 @@ const img = (name: string) => `/images/${name}.webp`
 
 export const HERO = {
   image: img('alps'),
+  // Where the aircraft's centre sits across the photo (0 left, 1 right)
+  focus: 0.57,
   alt: 'The Rajputra Aerospace aircraft flying above clouds between snow-covered peaks at sunrise',
   lede: 'A two-seat plug-in hybrid-electric gyroplane. It lifts off vertically from an MPV-sized parking space, cruises at 300 km/h and covers 600 km on a single sortie.',
 }
@@ -29,7 +44,6 @@ export const STATS = [
   { value: '600', unit: 'km', label: 'Single-sortie range' },
   { value: '2+', unit: 'hrs', label: 'Endurance' },
   { value: '20,000', unit: 'ft', label: 'Service ceiling' },
-  { value: '₹20', unit: '/km', label: 'Flight cost, approx.' },
 ]
 
 export const VIEW_LEFT: Picture = {
@@ -44,16 +58,16 @@ export const OVERVIEW = {
     'A free-spinning two-blade carbon-fibre autogyro rotor carries the aircraft in forward flight. Twin ducted fans at the tail push it to 300 km/h and swivel independently through 90° to steer thrust during vertical takeoff and landing.',
     'The monocoque teardrop pod has no vertical tail fin, and the hybrid powertrain runs on E20 or biofuel alongside a 40 kWh solid-state battery pack.',
   ],
-  tags: ['2 seats, single row', 'Plug-in hybrid', 'eVTOL + USTOL', 'Thrust vectoring'],
+  tags: ['Gyroplane', '2 seats, single row', 'Plug-in hybrid', 'eVTOL + USTOL', 'Thrust vectoring', 'Piloted & Unmanned'],
 }
 
 // The studio views in the "Every angle" switcher, in tab order.
 export const VIEWS = [
-  { id: 'left', label: 'Left', src: img('side-left'), alt: 'Left side view of the Rajputra Aerospace aircraft on its tricycle landing gear' },
-  { id: 'front', label: 'Front', src: img('front'), alt: 'Front view showing the bubble canopy, nose wheel and both rear thrusters' },
-  { id: 'rear', label: 'Rear', src: img('rear'), alt: 'Rear view showing the boat-tail and twin ducted thruster nacelles' },
-  { id: 'right', label: 'Right', src: img('side-right'), alt: 'Right side view of the Rajputra Aerospace aircraft' },
   { id: 'top', label: 'Top', src: img('top'), alt: 'Top view showing the swept aft pylons and two-blade rotor' },
+  { id: 'right', label: 'Right', src: img('side-right'), alt: 'Right side view of the Rajputra Aerospace aircraft' },
+  { id: 'front', label: 'Front', src: img('front'), alt: 'Front view showing the bubble canopy, nose wheel and both rear thrusters' },
+  { id: 'left', label: 'Left', src: img('side-left'), alt: 'Left side view of the Rajputra Aerospace aircraft on its tricycle landing gear' },
+  { id: 'rear', label: 'Rear', src: img('rear'), alt: 'Rear view showing the boat-tail and twin ducted thruster nacelles' },
 ]
 
 export const FEATURES = [
@@ -74,7 +88,7 @@ export const APPLICATIONS = [
   { title: 'Air ambulance', body: 'Rushing a paramedic, medicines or blood to accident sites and remote clinics.', icon: ['M8 5 H24 A3 3 0 0 1 27 8 V24 A3 3 0 0 1 24 27 H8 A3 3 0 0 1 5 24 V8 A3 3 0 0 1 8 5 Z', 'M16 10 V22 M10 16 H22'] },
   { title: 'Metro police', body: 'Rapid response and overwatch above dense city traffic.', icon: ['M16 4 L19 11 L27 12 L21 17 L23 25 L16 21 L9 25 L11 17 L5 12 L13 11 Z'] },
   { title: 'Personal aerial vehicle', body: 'Private flying from home, farm or estate without a runway.', icon: ['M11 10 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0', 'M6 28 C6 21 10 17 16 17 C22 17 26 21 26 28'] },
-  { title: 'Air taxi fleet', body: 'Point-to-point urban and intercity hops at about ₹20 per km.', icon: ['M7 9 H25 A2 2 0 0 1 27 11 V21 A2 2 0 0 1 25 23 H7 A2 2 0 0 1 5 21 V11 A2 2 0 0 1 7 9 Z', 'M5 14 H27 M10 23 V26 M22 23 V26 M13 5 H19'] },
+  { title: 'Air taxi fleet', body: 'Point-to-point urban and intercity hops.', icon: ['M7 9 H25 A2 2 0 0 1 27 11 V21 A2 2 0 0 1 25 23 H7 A2 2 0 0 1 5 21 V11 A2 2 0 0 1 7 9 Z', 'M5 14 H27 M10 23 V26 M22 23 V26 M13 5 H19'] },
 ]
 
 // Gallery order: the first scene is the large tile.
@@ -181,22 +195,10 @@ export const DRAWINGS: (Picture & { name: string; code: string })[] = [
   { src: img('four-view'), name: 'Four-view', code: '1:10', caption: 'Four-view line drawing · scale 1:10', alt: 'Four-view line drawing labelling rotor mast, teardrop fuselage, pylons and wheels' },
 ]
 
-export const ECONOMICS = {
-  background: img('monaco'),
-  items: [
-    { label: 'Price', value: '₹55 L', sub: 'Starting price', accent: true },
-    { label: 'Per flight hour', value: '₹6,000', sub: 'Approximate operating cost' },
-    { label: 'Per kilometre', value: '₹20', sub: 'Approximate flight cost' },
-  ],
-  note: 'All figures are approximate. Price starts from ₹55 lakh.',
-}
-
 export const TEAM = [
   { initials: 'AR', name: 'Anushka Singh Rajput', role: 'Founder & CEO', link: { label: 'LinkedIn', href: FOUNDER_LINKEDIN } },
   { initials: 'KS', name: 'Khushboo Singh', role: 'Co-Founder & Director' },
   { initials: 'BP', name: 'BP Pattnaik', role: 'Operations, Mentor & Advisor to CEO', link: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bppattnaik/' } },
-  { initials: 'HP', name: 'Harshika Paliwal', role: 'Fundraising, Presentation, Financial and Legal Compliance', link: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/harshikaa-paliwal-82a748113/' } },
-  { initials: 'IC', name: 'IC IIT Patna', role: 'Incubator · Incubation Centre, IIT Patna' },
 ]
 
 export const CONTACT = {

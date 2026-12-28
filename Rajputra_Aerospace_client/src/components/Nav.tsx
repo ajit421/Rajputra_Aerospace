@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { NAV } from '../data'
-import { Wrap } from './ui'
+import { Logo, Wrap } from './ui'
 
 // Highlights the nav link of the section currently in view. Sections without a
 // nav link (hero, overview, gallery, contact) clear the highlight.
@@ -32,7 +32,8 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-ground/80 backdrop-blur-md">
       <Wrap className="flex h-16 items-center justify-between gap-5">
-        <a href="#top" className="min-w-0" aria-label="Rajputra Aerospace home">
+        <a href="#top" className="flex min-w-0 items-center gap-2.5" aria-label="Rajputra Aerospace home">
+          <Logo className="h-8 w-auto shrink-0 sm:h-9" />
           <span className="whitespace-nowrap font-display text-[1.05rem] font-extrabold uppercase tracking-[0.06em] sm:text-xl sm:tracking-[0.08em]">
             Rajputra <span className="text-copper">Aerospace</span>
           </span>
@@ -55,6 +56,7 @@ export function Nav() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href="#contact"
+            onClick={() => setOpen(false)}
             className="hidden rounded-full border min-[400px]:inline-block border-copper px-4 py-2.5 font-mono text-[0.78rem] font-semibold uppercase tracking-widest transition-colors hover:bg-copper hover:text-[#140b03] sm:px-5"
           >
             Enquire
@@ -76,14 +78,16 @@ export function Nav() {
 
       <AnimatePresence>
         {open && (
+          // Don't animate height here: Motion restores the scroll position after measuring,
+          // which cancels the scroll to the tapped section.
           <motion.nav
             id="mobile-nav"
             aria-label="Sections"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-line lg:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-y border-line bg-ground lg:hidden"
           >
             <Wrap className="grid gap-1 py-3">
               {NAV.map((n) => (

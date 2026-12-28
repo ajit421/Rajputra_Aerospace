@@ -72,7 +72,7 @@ export function Zoomable({ picture, className = '', imgClassName = '', children 
       type="button"
       onClick={() => open(picture.src)}
       aria-label={`View full size: ${picture.caption}`}
-      className={`group relative block cursor-zoom-in overflow-hidden rounded-2xl ${className}`}
+      className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl ${className}`}
     >
       <img
         src={picture.src}
@@ -85,5 +85,17 @@ export function Zoomable({ picture, className = '', imgClassName = '', children 
       />
       {children}
     </button>
+  )
+}
+
+// The company logo mark, traced from the office banner's vector artwork.
+export function Logo({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="20 14 160 174" aria-hidden="true" className={className} fill="none">
+      <path d="M30 28 H170" stroke="#f6f4ee" strokeWidth="8" strokeLinecap="round"/>
+      <circle cx="100" cy="28" r="8" fill="#f0954a"/>
+      <path d="M100 52 L172 182 L100 146 L28 182 Z" fill="#f0954a"/>
+      <path d="M100 52 V146 L28 182 Z" fill="#d9762a"/>
+    </svg>
   )
 }

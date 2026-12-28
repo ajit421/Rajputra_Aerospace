@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
-  APPLICATIONS, CONTACT, CONTACT_EMAIL, DRAWINGS, ECONOMICS, ENGINEERING, FEATURES, FOUNDER_LINKEDIN, MODES, MODE_VIEWS,
-  OVERVIEW, SCENES, SPECS, SPEC_VIEWS, TEAM, VIEWS, VIEW_LEFT,
+  ADDRESS, APPLICATIONS, COMPANY, CONTACT, CONTACT_EMAIL, DRAWINGS, ENGINEERING, FEATURES, FOUNDER_LINKEDIN, MODES, MODE_VIEWS,
+  OVERVIEW, PHONE, SCENES, SPECS, SPEC_VIEWS, TEAM, VIEWS, VIEW_LEFT, WEBSITE,
 } from '../data'
-import { Button, Eyebrow, Reveal, SectionHeading, Wrap, Zoomable } from './ui'
+import { Button, Eyebrow, Logo, Reveal, SectionHeading, Wrap, Zoomable } from './ui'
 
 const section = 'py-[clamp(64px,10vw,120px)]'
 const panel = 'border-y border-line bg-panel'
@@ -285,32 +285,6 @@ export function Drawings() {
   )
 }
 
-export function Economics() {
-  return (
-    <section id="economics" aria-labelledby="econ-h" className={`relative overflow-hidden border-y border-line ${section}`}>
-      <img src={ECONOMICS.background} alt="" width={1376} height={768} loading="lazy" className="absolute inset-0 size-full object-cover opacity-30" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,#0a1018_0%,rgb(10_16_24/0.6)_50%,#0a1018_100%)]" />
-      <Wrap className="relative">
-        <SectionHeading id="econ-h" eyebrow="Economics" title="Operating costs" />
-        <div className="grid gap-3 md:grid-cols-3">
-          {ECONOMICS.items.map((e, i) => (
-            <Reveal key={e.label} delay={i * 0.08}>
-              <div className="grid gap-2.5 rounded-2xl border border-line bg-ground/85 p-[clamp(24px,4vw,40px)] backdrop-blur-sm">
-                <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-muted">{e.label}</span>
-                <b className={`font-display text-[clamp(2.8rem,6vw,4.6rem)] font-black leading-[0.9] tabular-nums ${e.accent ? 'text-copper' : ''}`}>
-                  {e.value}
-                </b>
-                <span className="text-[0.92rem] text-muted">{e.sub}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-5 text-[0.84rem] text-muted">{ECONOMICS.note}</p>
-      </Wrap>
-    </section>
-  )
-}
-
 export function Team() {
   return (
     <section id="team" aria-labelledby="team-h" className={section}>
@@ -360,6 +334,18 @@ export function Contact() {
             </Button>
             <Button href={FOUNDER_LINKEDIN} external>Contact the founder ↗</Button>
           </div>
+          <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-line pt-6">
+            {[
+              { label: 'Phone', value: <a href={PHONE.href} className="hover:text-copper-soft">{PHONE.label}</a> },
+              { label: 'Website', value: <a href={WEBSITE.href} target="_blank" rel="noopener" className="hover:text-copper-soft">{WEBSITE.label}</a> },
+              { label: 'Office', value: ADDRESS },
+            ].map((d) => (
+              <div key={d.label} className="contents">
+                <dt className="pt-0.5 font-mono text-[0.72rem] font-medium uppercase leading-relaxed tracking-[0.14em] text-muted">{d.label}</dt>
+                <dd>{d.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
         <Reveal delay={0.1}>
           <Zoomable picture={CONTACT.image} className="border border-line" />
@@ -372,9 +358,26 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="border-t border-line py-8">
-      <Wrap className="flex flex-wrap justify-between gap-4 font-mono text-[0.74rem] font-medium uppercase leading-normal tracking-[0.08em] text-muted">
-        <span>© 2026 Rajputra Aerospace</span>
-        <span>Incubated at IC IIT Patna</span>
+      <Wrap className="grid gap-7">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+          <div className="flex items-center gap-3.5">
+            <Logo className="h-12 w-auto shrink-0" />
+            <div className="grid gap-1.5">
+              <span className="font-display text-xl font-extrabold uppercase leading-none tracking-[0.08em]">
+                Rajputra <span className="text-copper">Aerospace</span>
+              </span>
+              <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-muted">Private Limited</span>
+            </div>
+          </div>
+          <span className="font-mono text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-copper-soft">{COMPANY.origin}</span>
+        </div>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pt-6 font-mono text-[0.74rem] font-medium leading-normal tracking-[0.04em] text-muted">
+          <span>© 2026 {COMPANY.name}</span>
+          <span className="flex flex-wrap gap-x-6 gap-y-1">
+            <span>CIN: {COMPANY.cin}</span>
+            <span>GSTIN: {COMPANY.gstin}</span>
+          </span>
+        </div>
       </Wrap>
     </footer>
   )
